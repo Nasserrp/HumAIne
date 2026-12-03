@@ -275,4 +275,81 @@
       button.addEventListener('click', () => setOpen(button, button.getAttribute('aria-expanded') !== 'true'));
     });
   });
+
+  /* ---------- Cursor effect: grid spotlight + line/vertex trail ----------
+     Only for a mouse (fine pointer) and when motion is allowed. Both hide
+     over text, links, photos and cards so they never get in the way. */
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  const isLegalPage = Boolean(document.querySelector('.legal-page'));
+  if (!reduceMotion && finePointer && !isLegalPage) {
+    const blockers = 'a, button, p, h1, h2, h3, h4, li, dl, img, figure, summary, .btn, .mosaic, .t-lime, .t-card, .step, .project, .card3, .cta, .faq, .status, .dash-strip, .log-row, .topbar .links';
+
+    const light = document.createElement('div');
+    light.className = 'grid-light';
+    light.setAttribute('aria-hidden', 'true');
+    document.body.prepend(light);
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'cursor-trail';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.append(canvas);
+    const context = canvas.getContext('2d');
+    const points = [];
+    let blocked = false;
+    let drawing = false;
+
+    const resize = () => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(window.innerWidth * ratio);
+      canvas.height = Math.round(window.innerHeight * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    };
+
+    const draw = () => {
+      context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      for (let index = 0; index < points.length; index += 1) {
+        const point = points[index];
+        point.life -= 0.028;
+        if (index > 0) {
+          const previous = points[index - 1];
+          context.beginPath();
+          context.moveTo(previous.x, previous.y);
+          context.lineTo(point.x, point.y);
+          context.strokeStyle = `rgba(204,255,85,${Math.max(0, point.life * 0.34)})`;
+          context.lineWidth = 1;
+          context.stroke();
+        }
+        context.fillStyle = `rgba(204,255,85,${Math.max(0, point.life * 0.75)})`;
+        context.fillRect(point.x - 2, point.y - 2, 4, 4);
+      }
+      while (points.length && points[0].life <= 0) points.shift();
+      if (points.length) requestAnimationFrame(draw);
+      else drawing = false;
+    };
+
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse') return;
+      blocked = event.target instanceof Element && Boolean(event.target.closest(blockers));
+      // The spotlight layer spans the whole document, so use page coordinates.
+      light.style.setProperty('--mouse-x', `${event.pageX}px`);
+      light.style.setProperty('--mouse-y', `${event.pageY}px`);
+      light.classList.toggle('is-active', !blocked);
+      if (blocked) {
+        points.length = 0;
+        return;
+      }
+      points.push({ x: event.clientX, y: event.clientY, life: 1 });
+      if (points.length > 22) points.shift();
+      if (!drawing) {
+        drawing = true;
+        requestAnimationFrame(draw);
+      }
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => {
+      light.classList.remove('is-active');
+    });
+
+    resize();
+  }
 })();

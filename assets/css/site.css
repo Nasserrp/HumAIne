@@ -74,6 +74,9 @@ body {
   font-family: var(--sans);
   line-height: 1.5;
   overflow-x: hidden;
+  /* Stacking context so the cursor spotlight (z-index: -1) sits behind content. */
+  position: relative;
+  z-index: 0;
 }
 /* The old stylesheet draws its own grid overlay; the new background replaces it. */
 body::before { content: none !important; }
@@ -354,6 +357,42 @@ picture { display: block; }
 .footbar nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .footbar nav a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
 .footbar p { margin: 0; }
+
+/* ---------- Cursor effect (added by site.js on mouse devices) ----------
+   A lime copy of the page grid, revealed in a circle around the cursor,
+   plus a canvas that draws the line/vertex trail. */
+.grid-light {
+  --mouse-x: -999px;
+  --mouse-y: -999px;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    linear-gradient(rgb(204 255 85 / 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(204 255 85 / 0.28) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(circle 180px at var(--mouse-x) var(--mouse-y), #000 0, rgb(0 0 0 / 0.68) 42%, transparent 100%);
+  transition: opacity 0.18s ease;
+}
+.grid-light.is-active { opacity: 1; }
+.cursor-trail {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.62;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .grid-light, .cursor-trail { display: none; }
+}
+
+/* Older pages give each section a near-opaque fill, which would hide the spotlight. */
+.legacy main > section { background-color: transparent !important; }
 
 /* ---------- Image load failure (keeps layout, no broken icon) ---------- */
 .img-failed { background: repeating-linear-gradient(45deg, #1a2126 0 10px, #151b20 10px 20px); }
