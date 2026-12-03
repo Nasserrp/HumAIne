@@ -70,6 +70,10 @@
     });
   }
 
+  // Legal pages stay static: no reveals, no cursor effect (styles.css freezes them).
+  const isLegalPage = Boolean(document.querySelector('.legal-page'));
+  if (isLegalPage) document.documentElement.classList.add('legal-document');
+
   /* ---------- Same-page links ----------
      Pages use <base href="/">, which would send "#section" links to the
      homepage. Point them at the current page instead. */
@@ -84,16 +88,36 @@
     const menu = bar.querySelector('.links');
     if (!button || !menu) return;
     const label = button.querySelector('.menu-btn-label');
-    const setOpen = open => {
+    const links = [...menu.querySelectorAll('a')];
+    const isOpen = () => bar.classList.contains('is-open');
+    const setOpen = (open, { focus = false } = {}) => {
       bar.classList.toggle('is-open', open);
       button.setAttribute('aria-expanded', String(open));
       if (label) label.textContent = open ? 'close' : 'menu';
+      if (open && focus) links[0]?.focus();
     };
-    button.addEventListener('click', () => setOpen(!bar.classList.contains('is-open')));
+    button.addEventListener('click', () => setOpen(!isOpen(), { focus: true }));
+    // Following a link closes the menu (matters for same-page links).
+    menu.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && bar.classList.contains('is-open')) {
+      if (!isOpen()) return;
+      if (event.key === 'Escape') {
         setOpen(false);
         button.focus();
+        return;
+      }
+      // Keep keyboard focus inside the open menu: button -> links -> button.
+      if (event.key === 'Tab') {
+        const items = [button, ...links];
+        const first = items[0];
+        const last = items.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     });
     document.addEventListener('click', event => {
@@ -280,7 +304,6 @@
      Only for a mouse (fine pointer) and when motion is allowed. Both hide
      over text, links, photos and cards so they never get in the way. */
   const finePointer = window.matchMedia('(pointer: fine)').matches;
-  const isLegalPage = Boolean(document.querySelector('.legal-page'));
   if (!reduceMotion && finePointer && !isLegalPage) {
     const blockers = 'a, button, p, h1, h2, h3, h4, li, dl, img, figure, summary, .btn, .mosaic, .t-lime, .t-card, .step, .project, .card3, .cta, .faq, .status, .dash-strip, .log-row, .topbar .links';
 
@@ -351,5 +374,52 @@
     });
 
     resize();
+  }
+
+  /* ---------- Scroll reveal + step sequence ----------
+     Text blocks fade up as they enter the viewport (70ms stagger per
+     section); step lists slide in one item at a time. Content is only
+     hidden once JS has confirmed it can reveal it again. */
+  if (!reduceMotion && !isLegalPage && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('motion-ready');
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-revealed');
+        revealObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.14, rootMargin: '0px 0px -7% 0px' });
+
+    const revealSelector = [
+      '.lead', '.big-copy', '.sec-head .body', '.facts', '.corner', '.faq', '.dash-strip',
+      // Older pages (rules live in styles.css)
+      '.section-head > p', '.intro-copy', '.about-copy', '.contact-methods', '.sponsor-contact-card'
+    ].join(', ');
+    document.querySelectorAll('main > section, main > .page-head').forEach(block => {
+      block.querySelectorAll(revealSelector).forEach((item, index) => {
+        // Skip anything already on screen at load, so the first view never flickers.
+        if (item.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+        item.classList.add('reveal-item');
+        item.style.setProperty('--reveal-delay', `${Math.min(index, 4) * 70}ms`);
+        revealObserver.observe(item);
+      });
+    });
+
+    const sequenceObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const list = entry.target;
+        list.classList.add('sequence-visible');
+        sequenceObserver.unobserve(list);
+        // Once in place, drop the staggered delays so hover feedback is instant.
+        window.setTimeout(() => list.classList.remove('sequence', 'sequence-visible'), 900);
+      });
+    }, { threshold: 0.18 });
+    document.querySelectorAll('main .steps').forEach(list => {
+      if (list.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+      list.classList.add('sequence');
+      sequenceObserver.observe(list);
+    });
   }
 })();

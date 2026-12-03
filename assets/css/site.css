@@ -142,7 +142,7 @@ a:hover { color: var(--lime); }
   font-size: 15px; line-height: 1.2; text-decoration: none; cursor: pointer;
   transition: background-color .15s ease, border-color .15s ease, color .15s ease;
 }
-.btn .arrow { font-family: var(--mono); }
+.btn .arrow { display: inline-block; font-family: var(--mono); transition: transform .2s ease; }
 .btn-p { background: var(--lime); color: var(--bg); }
 .btn-p:hover { background: var(--lime-hover); color: var(--bg); }
 .btn-g { background: var(--bg); color: var(--hi); border-color: var(--mut); font-weight: 600; }
@@ -172,11 +172,18 @@ a:hover { color: var(--lime); }
 .logo img { width: 34px; height: 28px; }
 .topbar .links { display: flex; align-items: center; gap: 8px 28px; font-family: var(--mono); font-size: 13px; }
 .topbar .links a {
-  display: inline-flex; align-items: center; min-height: 44px;
-  color: var(--lbl); border-bottom: 2px solid transparent;
+  position: relative; display: inline-flex; align-items: center; min-height: 44px;
+  color: var(--lbl); transition: color .2s ease;
+}
+/* Lime underline grows in from the left on hover; always shown on the current page. */
+.topbar .links a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px;
+  background: var(--lime); transform: scaleX(0); transform-origin: left; transition: transform .2s ease;
 }
 .topbar .links a:hover { color: var(--hi); }
-.topbar .links a[aria-current="page"] { color: #fff; border-bottom-color: var(--lime); }
+.topbar .links a:hover::after,
+.topbar .links a[aria-current="page"]::after { transform: scaleX(1); }
+.topbar .links a[aria-current="page"] { color: #fff; }
 .menu-btn {
   display: none; align-items: center; gap: 10px; min-height: 44px; min-width: 44px; padding: 0 14px;
   background: var(--bg); color: var(--hi); border: 1px solid var(--mut);
@@ -277,6 +284,12 @@ a:hover { color: var(--lime); }
 .faq-answer { padding: 0 0 24px; }
 .faq-answer p { margin: 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--dim); }
 .faq-answer strong { color: var(--hi); }
+.faq-answer:not([hidden]) p { animation: faq-answer-in .26s ease both; }
+
+@keyframes faq-answer-in {
+  from { opacity: 0; transform: translateY(-7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 /* ---------- CTA block ---------- */
 .cta {
@@ -358,6 +371,45 @@ picture { display: block; }
 .footbar nav a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
 .footbar p { margin: 0; }
 
+/* ---------- Motion: scroll reveal, step sequence, hover feedback ----------
+   .motion-ready is only set by site.js when motion is allowed, so without
+   JS (or with reduced motion) everything is simply visible and static. */
+.motion-ready .reveal-item {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .52s cubic-bezier(.22, 1, .36, 1), transform .52s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.motion-ready .reveal-item.is-revealed { opacity: 1; transform: none; }
+.motion-ready .steps.sequence > li {
+  opacity: 0;
+  transform: translateX(-16px);
+  transition: opacity .4s ease, transform .4s cubic-bezier(.22, 1, .36, 1);
+}
+.motion-ready .steps.sequence-visible > li { opacity: 1; transform: none; }
+.steps.sequence > li:nth-child(2) { transition-delay: 70ms; }
+.steps.sequence > li:nth-child(3) { transition-delay: 140ms; }
+.steps.sequence > li:nth-child(4) { transition-delay: 210ms; }
+.steps.sequence > li:nth-child(5) { transition-delay: 280ms; }
+.steps.sequence > li:nth-child(6) { transition-delay: 350ms; }
+
+
+@media (hover: hover) and (pointer: fine) {
+  .btn { transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .2s ease; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:hover .arrow { transform: translateX(3px); }
+  .btn:hover .arrow--ne { transform: translate(3px, -3px); }
+  .btn:hover .arrow--down { transform: translateY(3px); }
+  .why, .step, .card3 { transition: transform .22s ease, border-color .22s ease; }
+  .why:hover, .step:hover, .card3:hover { transform: translateY(-4px); border-color: var(--lime); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn .arrow, .why, .step, .card3, .topbar .links a::after { transition: none; }
+  .btn:hover, .btn:hover .arrow, .why:hover, .step:hover, .card3:hover { transform: none; }
+  .faq-answer:not([hidden]) p { animation: none; }
+}
+
 /* ---------- Cursor effect (added by site.js on mouse devices) ----------
    A lime copy of the page grid, revealed in a circle around the cursor,
    plus a canvas that draws the line/vertex trail. */
@@ -429,6 +481,7 @@ picture { display: block; }
   .js .topbar.is-open .links { display: flex; }
   .js .topbar .links a { min-height: 52px; border-bottom: 1px solid var(--line); font-size: 15px; }
   .js .topbar .links a[aria-current="page"] { border-bottom-color: var(--lime); }
+  .js .topbar .links a::after { content: none; }
 
   /* Mosaic hero stacks under the title. */
   .hero { min-height: 0; }
