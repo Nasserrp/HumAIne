@@ -5,7 +5,7 @@ permalink: /privacy/
 <html lang="en">
 <head>
 <base id="site-base" href="/">
-<script>if (location.protocol === 'file:') document.getElementById('site-base').href = new URL('../', location.href).href;</script>
+<script>document.documentElement.classList.add('js');if (location.protocol === 'file:') document.getElementById('site-base').href = new URL('../', location.href).href;</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Privacy Policy | HumAIne.ae</title>
@@ -14,16 +14,17 @@ permalink: /privacy/
   <meta name="robots" content="noindex,follow">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="assets/css/styles.css">
-<script src="assets/js/script.js" defer></script>
+  <link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/site.js" defer></script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="container">
-      <a class="brand" href="/" aria-label="HumAIne.ae home"><img class="brand-mark" src="assets/images/logonew.svg" alt="" width="512" height="416"><span class="brand-text">Hum<span>AI</span>ne.ae</span></a>
-      <nav class="main-nav" aria-label="Primary"><a href="/"><span>Home</span></a><a href="/about/"><span>About</span></a><a href="/hackathon/"><span>Hackathons</span></a><a class="nav-cta" href="/contact/">Contact us</a></nav>
-    </div>
+<body class="legacy">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="logo" href="/" aria-label="HumAIne.ae home"><img src="assets/images/logonew.svg" alt="" width="34" height="28"><span>Hum<span class="dot">AI</span>ne</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><i aria-hidden="true"></i><span class="menu-btn-label">menu</span></button>
+    <nav class="links" id="site-menu" aria-label="Primary"><a href="/">/home</a><a href="/about/">/about</a><a href="/hackathon/">/hackathons</a><a href="/contact/">/contact</a></nav>
   </header>
-  <main>
+  <main id="main">
     <section class="legal-page">
       <div class="container legal-copy">
         <h1>Privacy Policy.</h1>
@@ -38,6 +39,10 @@ permalink: /privacy/
       </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="container legal-footer"><span>© 2026 HumAIne.ae. All rights reserved.</span><nav aria-label="Legal"><a aria-current="page" href="/privacy/">Privacy Policy</a><a href="/terms/">Terms &amp; Conditions</a></nav></div></footer>
+  <footer class="footbar">
+    <a class="logo" href="/" aria-label="HumAIne.ae home"><img src="assets/images/logonew.svg" alt="" width="34" height="28" loading="lazy"><span>Hum<span class="dot">AI</span>ne.ae</span></a>
+    <p>© 2026 HumAIne.ae. All rights reserved.</p>
+    <nav aria-label="Footer"><a href="/privacy/" aria-current="page">/privacy</a><a href="/terms/">/terms</a><a href="https://www.instagram.com/humaine.ae/" target="_blank" rel="noopener noreferrer">instagram <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></nav>
+  </footer>
 </body>
 </html>
