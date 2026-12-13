@@ -5,7 +5,7 @@ permalink: /hackathon/
 <html lang="en">
 <head>
   <base id="site-base" href="/">
-  <script>document.documentElement.classList.add('js');if (location.protocol === 'file:') document.getElementById('site-base').href = new URL('../', location.href).href;</script>
+  <script>document.documentElement.classList.add('js');try{var a=JSON.parse(localStorage.getItem('humaine:a11y'))||{},c=document.documentElement.classList;for(var k in a)if(a[k])c.add('a11y-'+k+(a[k]===true?'':'-'+a[k]))}catch(e){}if (location.protocol === 'file:') document.getElementById('site-base').href = new URL('../', location.href).href;</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>HumAIne Hackathons | UAE Student AI Events</title>
@@ -40,7 +40,7 @@ permalink: /hackathon/
       <div class="stack" style="gap:24px">
         <p class="prompt">humaine@uae:~$ ls /hackathons</p>
         <h1 class="h1 h1--md">Hackathons<span class="dot">.</span></h1>
-        <p class="lead" style="font-size:19px">HumAIne gives school and university students a focused environment to understand a challenge, develop a working solution, and communicate why it matters.</p>
+        <p class="lead" style="font-size:1.1875rem">HumAIne gives school and university students a focused environment to understand a challenge, develop a working solution, and communicate why it matters.</p>
         <div class="btns">
           <a class="btn btn-p" href="#how-it-works">See how it works <span class="arrow arrow--down" aria-hidden="true">↓</span></a>
           <a class="btn btn-g" href="/blitz-hackathon-2026/">Blitz Hackathon 2026 <span class="arrow" aria-hidden="true">→</span></a>
@@ -61,20 +61,51 @@ permalink: /hackathon/
       <p class="eyebrow">[01] how_it_works</p>
       <div class="sec-head g2" style="align-items:end">
         <h2 class="h2" id="how-title">How a HumAIne hackathon works<span class="dot">.</span></h2>
-        <p class="lead">Each event challenges teams to turn a focused idea into a working product and communicate why it matters.</p>
+        <p class="lead">Every event runs in three phases of two steps each. At the end, your team submits two things.</p>
       </div>
-      <ol class="g3 steps">
-        <li class="step"><span class="mono dot" style="font-size:12px">01</span><div><h3 class="h3">Understand the challenge</h3><p class="body">Research the problem, the people affected, and its real-world context.</p></div></li>
-        <li class="step"><span class="mono dot" style="font-size:12px">02</span><div><h3 class="h3">Choose an idea</h3><p class="body">Compare your options and select one focused idea your team can finish.</p></div></li>
-        <li class="step"><span class="mono dot" style="font-size:12px">03</span><div><h3 class="h3">Plan the solution</h3><p class="body">Decide the core features, tools, data, and responsibilities for your team.</p></div></li>
-        <li class="step"><span class="mono dot" style="font-size:12px">04</span><div><h3 class="h3">Build and test</h3><p class="body">Program the prototype, test the important flows, and improve what does not work.</p></div></li>
-        <li class="step"><span class="mono dot" style="font-size:12px">05</span><div><h3 class="h3">Prepare the pitch</h3><p class="body">Build a clear deck and demo that explain the solution, technology, and impact.</p></div></li>
-        <li class="step"><span class="mono dot" style="font-size:12px">06</span><div><h3 class="h3">Rehearse and present</h3><p class="body">Practise speaking as a team, then demonstrate your work to the judges.</p></div></li>
+      <ol class="flow steps">
+        <li class="flow-phase">
+          <div class="flow-key">
+            <p class="lbl">phase_01 <span class="flow-pips" aria-hidden="true"><i class="on"></i><i></i><i></i></span></p>
+            <h3 class="flow-name">Idea<span class="dot">.</span></h3>
+            <p class="flow-desc">Find a problem worth solving.</p>
+          </div>
+          <ol class="flow-steps" start="1">
+            <li class="flow-step"><p class="flow-n"><span>01</span><i class="flow-arrow flow-arrow--next" aria-hidden="true"></i></p><h4 class="h3">Understand the challenge</h4><p class="body">Research the problem, the people affected, and its real-world context.</p></li>
+            <li class="flow-step"><p class="flow-n"><span>02</span><i class="flow-arrow flow-arrow--down" aria-hidden="true"></i></p><h4 class="h3">Choose an idea</h4><p class="body">Compare your options and select one focused idea your team can finish.</p></li>
+          </ol>
+        </li>
+        <li class="flow-phase">
+          <div class="flow-key">
+            <p class="lbl">phase_02 <span class="flow-pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span></p>
+            <h3 class="flow-name">Prototype<span class="dot">.</span></h3>
+            <p class="flow-desc">Make it actually work.</p>
+          </div>
+          <ol class="flow-steps" start="3">
+            <li class="flow-step"><p class="flow-n"><span>03</span><i class="flow-arrow flow-arrow--next" aria-hidden="true"></i></p><h4 class="h3">Plan the solution</h4><p class="body">Decide the core features, tools, data, and responsibilities for your team.</p></li>
+            <li class="flow-step"><p class="flow-n"><span>04</span><i class="flow-arrow flow-arrow--down" aria-hidden="true"></i></p><h4 class="h3">Build and test</h4><p class="body">Program the prototype, test the important flows, and improve what does not work.</p></li>
+          </ol>
+        </li>
+        <li class="flow-phase">
+          <div class="flow-key">
+            <p class="lbl">phase_03 <span class="flow-pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></p>
+            <h3 class="flow-name">Proof<span class="dot">.</span></h3>
+            <p class="flow-desc">Show why it matters.</p>
+          </div>
+          <ol class="flow-steps" start="5">
+            <li class="flow-step"><p class="flow-n"><span>05</span><i class="flow-arrow flow-arrow--next" aria-hidden="true"></i></p><h4 class="h3">Prepare the pitch</h4><p class="body">Build a clear deck and demo that explain the solution, technology, and impact.</p></li>
+            <li class="flow-step"><p class="flow-n"><span>06</span><i class="flow-arrow flow-arrow--down" aria-hidden="true"></i></p><h4 class="h3">Rehearse and present</h4><p class="body">Practise speaking as a team, then demonstrate your work to the judges.</p></li>
+          </ol>
+        </li>
       </ol>
-      <h3 class="visually-hidden">Typical final submission</h3>
-      <div class="g2" style="gap:4px;margin-top:4px">
-        <div class="t-lime deliver"><span class="mono" style="font-size:12px">SUBMIT / A</span><h4 class="h3" style="color:inherit;font-size:30px;font-weight:800">Functional AI product</h4><p>A working app, website, or AI tool, not only a concept.</p></div>
-        <div class="t-lime deliver"><span class="mono" style="font-size:12px">SUBMIT / B</span><h4 class="h3" style="color:inherit;font-size:30px;font-weight:800">Startup pitch deck</h4><p>Architecture, competitor analysis, financial model, and impact.</p></div>
+      <div class="flow-out">
+        <div class="flow-key flow-key--out">
+          <p class="lbl">output</p>
+          <h3 class="flow-name">You submit<span class="dot">.</span></h3>
+          <p class="flow-desc">Judged together at the end.</p>
+        </div>
+        <div class="t-lime deliver"><span class="mono" style="font-size:.75rem">SUBMIT / A</span><h4>Functional AI product</h4><p>A working app, website, or AI tool, not only a concept.</p></div>
+        <div class="t-lime deliver"><span class="mono" style="font-size:.75rem">SUBMIT / B</span><h4>Startup pitch deck</h4><p>Architecture, competitor analysis, financial model, and impact.</p></div>
       </div>
     </section>
 
@@ -86,17 +117,17 @@ permalink: /hackathon/
       </div>
       <div class="log">
         <a class="log-row" href="/blitz-hackathon-2026/">
-          <span class="mono" style="font-size:13px;color:var(--lbl)">2026.11</span>
+          <span class="mono" style="font-size:0.8125rem;color:var(--lbl)">2026.11</span>
           <picture>
             <source type="image/webp" srcset="assets/images/events/blitz-2026/opening-briefing-800.webp">
             <img src="assets/images/events/blitz-2026/opening-briefing.jpg" width="900" height="600" alt="Opening briefing for the HumAIne AMIC Blitz Hackathon at Al Mawakeb School" loading="lazy" decoding="async">
           </picture>
           <span>
-            <span class="mono dot" style="display:block;font-size:11px;margin-bottom:6px">INAUGURAL</span>
+            <span class="mono dot" style="display:block;font-size:0.6875rem;margin-bottom:6px">INAUGURAL</span>
             <span class="log-title">HumAIne.ae × AMIC Blitz Hackathon 2026</span>
             <span class="body" style="display:block;margin-top:8px">Participants competed in an AI hackathon at Al Mawakeb School, organized in collaboration with AMIC, the Al Mawakeb Innovation Center.</span>
           </span>
-          <span class="body log-venue" style="font-size:14px">Al Mawakeb School</span>
+          <span class="body log-venue" style="font-size:0.875rem">Al Mawakeb School</span>
           <span class="log-cta">View event <span aria-hidden="true">→</span></span>
         </a>
       </div>
@@ -110,9 +141,12 @@ permalink: /hackathon/
   </main>
 
   <footer class="footbar">
-    <a class="logo" href="/" aria-label="HumAIne.ae home"><img src="assets/images/logonew.svg" alt="" width="34" height="28" loading="lazy"><span>Hum<span class="dot">AI</span>ne.ae</span></a>
-    <p>© 2026 HumAIne.ae. All rights reserved.</p>
-    <nav aria-label="Footer"><a href="/privacy/">/privacy</a><a href="/terms/">/terms</a><a href="https://www.instagram.com/humaine.ae/" target="_blank" rel="noopener noreferrer">instagram <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></nav>
+    <a class="foot-logo" href="/" aria-label="HumAIne.ae home"><picture><source type="image/webp" srcset="assets/images/logoextended-320.webp 320w, assets/images/logoextended-640.webp 640w" sizes="168px"><img src="assets/images/logoextended-320.png" alt="" width="168" height="80" loading="lazy" decoding="async"></picture></a>
+    <div class="foot-meta">
+      <p class="foot-tag">Student-built AI hackathons<span class="dot">.</span> UAE.</p>
+      <nav aria-label="Footer"><a href="/privacy/">/privacy</a><a href="/terms/">/terms</a><a href="/contact/">/contact</a><a href="https://www.instagram.com/humaine.ae/" target="_blank" rel="noopener noreferrer">instagram <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></nav>
+      <p class="foot-copy">© 2026 HumAIne.ae. All rights reserved.</p>
+    </div>
   </footer>
 </body>
 </html>

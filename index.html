@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <base id="site-base" href="/">
-  <script>document.documentElement.classList.add('js');if (location.protocol === 'file:') document.getElementById('site-base').href = new URL('.', location.href).href;</script>
+  <script>document.documentElement.classList.add('js');try{var a=JSON.parse(localStorage.getItem('humaine:a11y'))||{},c=document.documentElement.classList;for(var k in a)if(a[k])c.add('a11y-'+k+(a[k]===true?'':'-'+a[k]))}catch(e){}if (location.protocol === 'file:') document.getElementById('site-base').href = new URL('.', location.href).href;</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>UAE AI Hackathons for Students | HumAIne</title>
@@ -39,7 +39,7 @@
           <p class="prompt">humaine@uae:~$ run hackathon</p>
           <p>&gt; idea → prototype → proof<span class="caret" aria-hidden="true"></span></p>
         </div>
-        <div>
+        <div class="hero-copy">
           <h1 class="h1" id="home-title">Ideas become<br>projects<span class="dot">.</span></h1>
           <div class="hero-foot">
             <p class="lead" style="max-width:480px">Built by students, for students. HumAIne brings high-school and university students together to research, build, and present practical AI solutions.</p>
@@ -67,10 +67,10 @@
         <div class="stack">
           <h2 class="h2" id="previous-title">Where it began<span class="dot">.</span></h2>
           <div>
-            <p class="lbl" style="font-size:12px;margin-bottom:8px">OUR INAUGURAL EVENT · NOV 2026</p>
-            <h3 class="h3" style="font-size:28px;line-height:1.15;letter-spacing:-.02em">HumAIne.ae × AMIC Blitz Hackathon 2026</h3>
+            <p class="lbl" style="font-size:0.75rem;margin-bottom:8px">OUR INAUGURAL EVENT · NOV 2026</p>
+            <h3 class="h3" style="font-size:1.75rem;line-height:1.15;letter-spacing:-.02em">HumAIne.ae × AMIC Blitz Hackathon 2026</h3>
           </div>
-          <p class="lead" style="font-size:17px">Our first event brought participants together at Al Mawakeb School for a focused AI building challenge organized with AMIC, the Al Mawakeb Innovation Center.</p>
+          <p class="lead" style="font-size:1.0625rem">Our first event brought participants together at Al Mawakeb School for a focused AI building challenge organized with AMIC, the Al Mawakeb Innovation Center.</p>
           <p class="body">Students moved from an opening challenge briefing into hands-on development, then demonstrated their work and presented their ideas to a judging panel.</p>
           <dl class="facts">
             <div><dt>VENUE</dt><dd>Al Mawakeb School</dd></div>
@@ -98,11 +98,11 @@
         <h2 class="h2" id="format-title">One weekend. One working product<span class="dot">.</span></h2>
         <div class="stack" style="gap:32px">
           <p class="big-copy">Respond to a civic or scientific challenge and build a functional app, website, or AI tool.</p>
-          <p class="body" style="font-size:17px">Your team will take an idea from problem definition through product build and pitch, supported by mentors and presented to industry judges.</p>
+          <p class="body" style="font-size:1.0625rem">Your team will take an idea from problem definition through product build and pitch, supported by mentors and presented to industry judges.</p>
           <ol class="g3 g3--keep steps">
             <li class="tile t-dash t-mut"><span class="lbl">01</span><b>Idea</b></li>
             <li class="tile t-card t-mut"><span class="lbl">02</span><b>Prototype</b></li>
-            <li class="tile t-lime"><span class="mono" style="font-size:12px">03</span><b>Proof</b></li>
+            <li class="tile t-lime"><span class="mono" style="font-size:0.75rem">03</span><b>Proof</b></li>
           </ol>
           <a class="tlink" href="/hackathon/#how-it-works">See what you will build <span aria-hidden="true">→</span></a>
         </div>
@@ -115,10 +115,10 @@
         <h2 class="h2" id="why-title">Why join<span class="dot">.</span></h2>
       </div>
       <div class="g4">
-        <article class="why t-lime"><span class="num">01</span><div><h3>Build a real AI product</h3><p class="body">Move from a blank page to a functional prototype under real-world time constraints.</p></div></article>
-        <article class="why t-card"><span class="num dot">02</span><div><h3>Learn from experts</h3><p class="body">Get useful direction from technical mentors and industry leaders.</p></div></article>
-        <article class="why t-card"><span class="num dot">03</span><div><h3>Meet ambitious students</h3><p class="body">Build alongside students from schools and universities across the UAE.</p></div></article>
-        <article class="why t-card"><span class="num dot">04</span><div><h3>Win recognition</h3><p class="body">Compete for prizes and leave with a certificate and portfolio-ready work.</p></div></article>
+        <article class="why t-lime"><div class="why-top"><svg class="why-ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V5h16v14H4Zm4-4 3-3 2 2 3-4"/></svg><span class="num">01</span></div><div><h3>Build a real AI product</h3><p class="body">Move from a blank page to a functional prototype under real-world time constraints.</p></div></article>
+        <article class="why t-card"><div class="why-top"><svg class="why-ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg><span class="num dot">02</span></div><div><h3>Learn from experts</h3><p class="body">Get useful direction from technical mentors and industry leaders.</p></div></article>
+        <article class="why t-card"><div class="why-top"><svg class="why-ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8 0a3 3 0 1 0 0-6M2 21v-2a6 6 0 0 1 12 0v2m2-6a5 5 0 0 1 6 5v1"/></svg><span class="num dot">03</span></div><div><h3>Meet ambitious students</h3><p class="body">Build alongside students from schools and universities across the UAE.</p></div></article>
+        <article class="why t-card"><div class="why-top"><svg class="why-ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 1v5m-4 2h8"/></svg><span class="num dot">04</span></div><div><h3>Win recognition</h3><p class="body">Compete for prizes and leave with a certificate and portfolio-ready work.</p></div></article>
       </div>
     </section>
 
@@ -127,7 +127,7 @@
         <div>
           <p class="eyebrow">[04] faq</p>
           <h2 class="h2" id="faq-title" style="margin-bottom:16px">Questions<span class="dot">.</span></h2>
-          <p class="body" style="font-size:17px">Quick answers for first-time participants.</p>
+          <p class="body" style="font-size:1.0625rem">Quick answers for first-time participants.</p>
         </div>
         <div class="faq">
           <div class="faq-item"><h3><button type="button" id="faq-1-q" aria-expanded="true" aria-controls="faq-1">Do I need a team, or can I join solo? <span aria-hidden="true">[–]</span></button></h3><div class="faq-answer" id="faq-1"><p>You can register your interest even if you do not yet have a complete team. Final team formation details will be shared with accepted participants.</p></div></div>
@@ -152,9 +152,12 @@
   </main>
 
   <footer class="footbar">
-    <a class="logo" href="/" aria-label="HumAIne.ae home"><img src="assets/images/logonew.svg" alt="" width="34" height="28" loading="lazy"><span>Hum<span class="dot">AI</span>ne.ae</span></a>
-    <p>© 2026 HumAIne.ae. All rights reserved.</p>
-    <nav aria-label="Footer"><a href="/privacy/">/privacy</a><a href="/terms/">/terms</a><a href="https://www.instagram.com/humaine.ae/" target="_blank" rel="noopener noreferrer">instagram <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></nav>
+    <a class="foot-logo" href="/" aria-label="HumAIne.ae home"><picture><source type="image/webp" srcset="assets/images/logoextended-320.webp 320w, assets/images/logoextended-640.webp 640w" sizes="168px"><img src="assets/images/logoextended-320.png" alt="" width="168" height="80" loading="lazy" decoding="async"></picture></a>
+    <div class="foot-meta">
+      <p class="foot-tag">Student-built AI hackathons<span class="dot">.</span> UAE.</p>
+      <nav aria-label="Footer"><a href="/privacy/">/privacy</a><a href="/terms/">/terms</a><a href="/contact/">/contact</a><a href="https://www.instagram.com/humaine.ae/" target="_blank" rel="noopener noreferrer">instagram <span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></nav>
+      <p class="foot-copy">© 2026 HumAIne.ae. All rights reserved.</p>
+    </div>
   </footer>
 </body>
 </html>
